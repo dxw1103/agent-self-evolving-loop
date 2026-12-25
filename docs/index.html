@@ -13,14 +13,27 @@
 <meta name="twitter:image" content="https://dxw1103.github.io/agent-self-evolving-loop/social.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#132f2e;font:16px/1.65 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:4vh 5%}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font:bold 13px monospace;letter-spacing:1px;border-bottom:1px solid #bccbc4;padding-bottom:18px}a{color:inherit;text-underline-offset:5px}h1{font-size:clamp(30px,5vw,52px);line-height:1.22;letter-spacing:-.04em;margin:6vh 0 10px}p{margin:8px 0 18px}section{background:#113937;color:white;border-radius:22px;padding:clamp(20px,4vw,36px);margin:28px 0 18px}small,.muted{color:#bdd7d0}strong{color:#d3f995;font:600 15px monospace}h2{font-size:clamp(20px,3vw,26px);margin:24px 0 10px}button,.cta{font:inherit;font-weight:650;background:#d3f995;color:#133431;padding:11px 17px;border-radius:10px;cursor:pointer;border:0;text-decoration:none}button:hover,.cta:hover{filter:brightness(.91)}.reset{background:transparent;color:white;padding:6px;font-size:14px;text-decoration:underline}.actions{display:flex;gap:8px;flex-wrap:wrap}.slots{display:flex;gap:8px;margin:20px 0}.slots b{flex:1;background:#2b504d;padding:9px;text-align:center;border-radius:7px}.slots .on{background:#d3f995;color:#173936}footer{font-size:14px}.cta{background:#123937;color:white}#note{font-size:14px}button:focus-visible,a:focus-visible{outline:3px solid orange}
+
+nav{display:flex;gap:24px;border-bottom:1px solid #bccbc4}
+nav a{padding:8px 0;text-decoration:none;color:#466460}
+nav a[aria-current]{color:#103937;border-bottom:3px solid #127361;font-weight:700}
+section{margin-top:18px}
+#pairs{display:grid;gap:10px}
+#pairs button{background:#f6f5ee;color:#113937;display:flex;text-align:left;align-items:center;gap:16px;line-height:1.55;font-weight:500}
+#pairs button:hover{background:#d3f995;filter:none}
+#pairs b{color:#08665e;font:700 19px monospace}
+#pairs p{margin:0;padding:8px 0;border-top:1px solid #49716c}
+#note,#body{white-space:pre-line}
+@media(max-width:500px){h1{margin-top:28px}header{font-size:11px;letter-spacing:0}#pairs button{padding:10px;gap:10px}section{padding:18px}nav{gap:18px}}
 </style>
 <main>
 <header><span>↻ &nbsp; AGENT SELF-EVOLVING LOOP</span><a href="https://github.com/dxw1103/agent-self-evolving-loop">GitHub ↗</a></header>
 <h1>AI Agent 自我进化</h1>
-<p>连续三份周报，你都把结论挪到了第一行。第四份，Agent 会怎么写？</p>
+<p id="intro"></p>
+<nav aria-label="选择演示"><a href="#trial">试跑一条规则</a><a href="#compare">新旧写法盲选</a></nav>
 <section>
 <div class="row"><strong id="step"></strong><button class="reset" onclick="reset()">重新体验</button></div>
-<div aria-live="polite"><h2 id="title"></h2><p id="body"></p><div class="slots" id="slots"></div><p class="muted" id="note"></p></div>
+<div aria-live="polite"><h2 id="title"></h2><p id="body"></p><div id="pairs"></div><div class="slots" id="slots"></div><p class="muted" id="note"></p></div>
 <div class="actions" id="actions"></div>
 </section>
 <p>虚构演示 · 不连接你的 AI，不保存评分。真实使用时，反馈留在你自己的四份 Markdown 文件里。</p>
@@ -29,7 +42,72 @@
 <script>
 const el=id=>document.getElementById(id)
 let phase,scores,skip,keep
-function reset(){phase=0;scores=[];skip=false;render()}
+const comparing=()=>location.hash==='#compare'
+const samples=[
+ ['支付流程还需一轮复测。','上线推迟 2 天。'],
+ ['新手引导加了分步提示。','注册完成率从 60% 升至 72%。'],
+ ['团队把夜间咨询分给了值班组。','平均等待时间从 8 分钟降到 5 分钟。']
+]
+let votes,orders
+function compare(){
+ const i=votes.length
+ const box=el('pairs')
+ box.replaceChildren()
+ el('actions').replaceChildren()
+ el('slots').replaceChildren()
+ function button(parent,label,fn){
+   const b=document.createElement('button')
+   b.textContent=label
+   b.onclick=fn
+   el(parent).append(b)
+   return b
+ }
+ if(i<samples.length){
+   el('step').textContent='盲选  /  '+(i+1)+' of 3'
+   el('title').textContent='发给同事，你会用哪一版？'
+   el('body').textContent='两版包含相同事实。选完三组后揭晓规则。'
+   ;['A','B'].forEach((tag,j)=>{
+     const first=orders[i]^j
+     const pair=samples[i]
+     const b=button('pairs',pair[first]+pair[1-first],()=>{votes.push(first);compare()})
+     const mark=document.createElement('b')
+     mark.textContent=tag
+     b.prepend(mark,document.createTextNode(" "))
+   })
+   el('note').textContent='没有明显偏好也可以选平局。'
+   button('actions','两版都可以',()=>{votes.push(null);compare()})
+   return
+ }
+ const wins=votes.filter(x=>x===1).length
+ const losses=votes.filter(x=>x===0).length
+ el('step').textContent='揭晓  /  结论先行'
+ el('title').textContent='你选了 '+wins+' 次新写法，'+losses+' 次原写法，'+(3-wins-losses)+' 次平局'
+ el('body').textContent='新规则把结果放在第一句。原写法先讲原因或做法。'
+ votes.forEach((v,k)=>{
+   const item=document.createElement('p')
+   item.textContent=['延期','注册','客服'][k]+'　新版是 '+(orders[k]?'A':'B')+'　·　'+(v===null?'平局':'你选了 '+((orders[k]^v)?'B':'A'))
+   box.append(item)
+ })
+ el('note').textContent=(wins>losses?'你更常选结果在前。可以用自己的周报再试试。':losses>wins?'你更常选背景在前。先保留原写法也合理。':'两种顺序没有明显胜负，可以按读者分别约定。')+' 盲选只展示偏好，不计入五次试跑。'
+ button('actions','体验五次试跑 →',()=>location.hash='trial')
+}
+window.addEventListener('hashchange',reset)
+function reset(){
+ const blind=comparing()
+ document.querySelectorAll('nav a').forEach(a=>{
+   if(a.hash===(blind?'#compare':'#trial'))a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+ })
+ el('intro').textContent=blind?'一条新规则究竟有没有用？先隐藏版本，只看两份答案。':'连续三份周报，你都把结论挪到了第一行。第四份，Agent 会怎么写？'
+ el('pairs').replaceChildren()
+ el('slots').style.display=blind?'none':'flex'
+ phase=0;scores=[];skip=false
+ if(blind){
+   votes=[]
+   orders=samples.map(()=>Math.random()<.5?0:1)
+   compare()
+ }else render()
+}
 function render(){
  const set=(id,s)=>el(id).textContent=s
  const go=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{fn();render()};el('actions').append(b)}
@@ -62,7 +140,13 @@ function render(){
  set('body','原平均分 1.0 → 试跑平均分 '+(total/5).toFixed(1)+'。'+(pass?'达到约定标准。':'低于约定标准。'))
  set('note',phase===3?'五次只是一个小样本，最后由你决定。':(keep?'下次写周报时，加载这条规则就会先写结果。':'下次写周报时，恢复原来的写法，历史记录仍保留。'))
  if(phase===3){go('确认保留',()=>{keep=true;phase++});go('确认回滚',()=>{keep=false;phase++})}
- else go('再试一次',reset)
+ else {
+   set('body','模拟周复盘 · R1 结论先行'+String.fromCharCode(10)+
+    '直接用 '+scores.filter(x=>x===2).length+'/5，改后用 '+scores.filter(x=>x===1).length+' 份，重做 '+scores.filter(x=>x===0).length+' 份。'+(skip?'另有 1 份未评分。':'')+String.fromCharCode(10)+
+    '原均分 1.0 → 试跑均分 '+(total/5).toFixed(1)+'。'+(pass?'建议保留。':'建议回滚。'))
+   go('再试一次',reset)
+   go('盲选新旧写法 →',()=>location.hash='compare')
+ }
  }}
 reset()
 </script></html>

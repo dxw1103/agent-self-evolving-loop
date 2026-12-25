@@ -6,11 +6,21 @@
 
 [中文](README.md) · [Interactive demo in Chinese](https://dxw1103.github.io/agent-self-evolving-loop/) · [Download ZIP](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip)
 
-How many times have you moved the conclusion to the top of an AI draft? This Agent Skill turns three independent corrections into one proposed rule. Approve a five-task trial, review the evidence, then keep the rule or restore the previous approach.
+**You edited the agent’s work last week. What changed in this week’s draft?**
+
+“Lead with the result”, “Move the background down” and “Put the delay on line one” can all point to the same rule. When writing a weekly report, lead with the main outcome unless the user supplies a different template.
+
+This Agent Skill turns three independent corrections into one proposed rule. Approve a five-task trial, review the evidence, then keep the rule or restore the previous approach.
 
 **A simulated example** · The first report opens with “The team ran two rounds of tests…” After three independent corrections and your approval, the next report opens with **“Launch is delayed by two days.”** The agent updates a versioned workflow rule. You can inspect its evidence and revert it.
 
 [Watch the 15-second walkthrough in Chinese](docs/trial.gif) · [See the four-step diagram](docs/loop.png)
+
+[Try three blind comparisons in Chinese](https://dxw1103.github.io/agent-self-evolving-loop/#compare) · [Practice with three prompts](examples/try-it.md)
+
+**Sample weekly review · simulated**
+
+Before the trial, all three reports needed edits. During the trial, four out of five were ready as written. The remaining edit concerned a missing owner. Keep the two issues separate. The agent recommends retaining the opening rule and waits for approval. Demo votes never count toward a real trial.
 
 ## Install
 
@@ -30,4 +40,4 @@ For real tasks, ask the agent to initialize a private folder outside version con
 - Freeze up to five comparable scores before the trial. Compare the mean of five rated trials with that baseline. Confirm retention or rollback yourself.
 - Ask for an eight-line weekly review. Consider archiving rules after 30 days of inactivity. Keep their history.
 
-If this saved you an edit, star the repo or [share a sanitized case](https://github.com/dxw1103/agent-self-evolving-loop/issues/new/choose). Inspired by @0xRafy. [MIT](LICENSE).
+If this saved you an edit, star the repo or [share a sanitized case](https://github.com/dxw1103/agent-self-evolving-loop/issues/new/choose). Inspired by [@0xRafy’s GrokBot guide](https://x.com/0xRafy/status/2133971218634035204). [MIT](LICENSE).

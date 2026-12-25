@@ -1,16 +1,22 @@
 [![AI Agent 自我进化 · 让 Agent 从你的反馈中持续改进](docs/cover.png)](https://dxw1103.github.io/agent-self-evolving-loop/)
 
-**[▶ 在线体验](https://dxw1103.github.io/agent-self-evolving-loop/)　·　[单文件版](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/SKILL.md)　·　[下载 ZIP](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip)　·　[安装](#install)　·　[English](README_EN.md)**
+**[▶ 试跑规则](https://dxw1103.github.io/agent-self-evolving-loop/)　·　[新旧盲选](https://dxw1103.github.io/agent-self-evolving-loop/#compare)　·　[单文件版](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/SKILL.md)　·　[下载 ZIP](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip)　·　[安装](#install)　·　[English](README_EN.md)**
 
 [![MIT](https://img.shields.io/badge/license-MIT-08665e)](LICENSE) [![Release](https://img.shields.io/github/v/release/dxw1103/agent-self-evolving-loop?color=08665e)](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest) [![Markdown](https://img.shields.io/badge/storage-Markdown-08665e)](skills/agent-self-evolving-loop/assets)
 
 # AI Agent 自我进化
 
-你已经连续三周把周报的结论挪到第一行。**第四周，Agent 能自己先写结论吗？**
+**你每周都在帮 AI 改稿。上周那次修改，改变了它这周的写法吗？**
 
-用这个 Skill，Agent 会从三份独立任务里识别重复纠正，提出一条写作规则。你批准后，它会在下次写周报时试用这条规则。等收到五次明确评分，你就能对比前后的效果，决定保留还是回滚。
+你说「先说结果」，下周又说「背景往后放」，第三周干脆把延期消息挪到了第一行。三份周报，三种说法，背后是同一个要求。
 
-进化的是 Agent 执行任务的规则。每条规则都有出处、版本和试跑记录，保存在你自己的四份 Markdown 文件里。
+Agent 会把这三次纠正提炼成一条可以验证的规则，等你批准。
+
+> **R1 · 结论先行**　写周报时，第一行交代最重要的结果，再解释原因。你指定其他模板时例外。
+
+批准后，Agent 在同类任务里试用这条规则。收齐五次明确评分，你就能比较前后效果，决定保留还是回滚。每条规则的依据、版本和试跑记录都在你自己的四份 Markdown 文件里。
+
+**[先做三轮盲选，看看你更喜欢哪种写法 →](https://dxw1103.github.io/agent-self-evolving-loop/#compare)** 同一件事，两种写法。选完再揭晓哪一版用了新规则。
 
 ## 15 秒看一次进化
 
@@ -28,6 +34,18 @@
 [![自我进化闭环。记录反馈，三次同类纠正后提案，经批准再试跑五次，复盘时由用户确认归档。](docs/loop.png)](docs/loop.png)
 
 同一份稿改三遍只算一次。没反馈就跳过。试跑中可以叫停。规则连续 30 天没用到，复盘时会建议归档，历史记录仍保留。
+
+## 这周，Agent 究竟学到了什么？
+
+下面是一次**模拟周复盘**。最值得看的是有几份能直接用，以及哪些地方仍要你动手改。
+
+> **写作助理 · 本周 5 份周报**<br>
+> 直接采用 4 份，改后采用 1 份，重做 0 份。试跑前的 3 份都需要修改。<br>
+> R1 结论先行 · 试跑 5/5，平均分从 1.0 升至 1.8，建议保留，等你确认。<br>
+> 剩下的修改是补负责人。本周 1 次，累计 2/3，还差一份独立任务才提议新规则。<br>
+> 本周没有需要归档的规则。
+
+一次只改一个做法，才容易看清它有没有帮助。想验证自己的场景？[复制三条实操口令](examples/try-it.md)，从一份最近改过的稿子开始。
 
 <a id="install"></a>
 ## 安装
@@ -121,4 +139,4 @@ npx skills add dxw1103/agent-self-evolving-loop --skill agent-self-evolving-loop
 
 如果它帮你少改了一次稿，欢迎点 **Star**。更想知道哪条规则被你回滚了，欢迎[分享脱敏案例](https://github.com/dxw1103/agent-self-evolving-loop/issues/new/choose)。遇到安装问题，请附工具名、系统和卡住的步骤。
 
-规则迭代思路受 @0xRafy 启发。公开版补充了任务去重、基线计算与只读体检量表。采用 [MIT](LICENSE) 许可。
+灵感来自 [@0xRafy 的 GrokBot 八步指南](https://x.com/0xRafy/status/2133971218634035204)。这里用单个 Agent 和四份本地文件就能起步。三次提议、五次评分是本项目的默认约定。采用 [MIT](LICENSE) 许可。
