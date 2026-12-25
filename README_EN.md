@@ -8,6 +8,8 @@ How many times have you moved the conclusion to the top of an AI draft? This Age
 npx skills add dxw1103/agent-self-evolving-loop --skill agent-self-evolving-loop
 ```
 
+[Single-file edition](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/SKILL.md) includes all templates and references. Ask to initialize, log a correction, check trial status or review the week. A zero score flags a problem. An agreed stop condition or a rule-caused failure pauses the trial. Rollback requires authorization and verification.
+
 Alternatively, extract the entire skill folder into your agent’s skills directory and reopen the session. The [instructions](skills/agent-self-evolving-loop/SKILL.md) are in Chinese. Use a multilingual agent and try this prompt.
 
 > Use agent-self-evolving-loop in English. Simulate three separate reports where I moved the result to the first line before accepting. Show the proposed rule and stop before approval. Write no files.
