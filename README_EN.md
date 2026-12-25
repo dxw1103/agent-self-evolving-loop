@@ -1,0 +1,21 @@
+# Agent Self-Evolving Loop
+
+[中文](README.md) · [Interactive demo in Chinese](https://dxw1103.github.io/agent-self-evolving-loop/) · [Download ZIP](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip)
+
+How many times have you moved the conclusion to the top of an AI draft? This Agent Skill turns three independent corrections into one proposed rule. Approve a five-task trial, review the evidence, then keep the rule or restore the previous approach.
+
+```sh
+npx skills add dxw1103/agent-self-evolving-loop --skill agent-self-evolving-loop
+```
+
+Alternatively, extract the entire skill folder into your agent’s skills directory and reopen the session. The [instructions](skills/agent-self-evolving-loop/SKILL.md) are in Chinese. Use a multilingual agent and try this prompt.
+
+> Use agent-self-evolving-loop in English. Simulate three separate reports where I moved the result to the first line before accepting. Show the proposed rule and stop before approval. Write no files.
+
+For real tasks, ask the agent to initialize a private folder outside version control. Load this skill and the same folder on each new session. Four local Markdown files hold the guide, lessons, rule history and archive. No background tracking, cloud service or model training is required.
+
+- Score direct acceptance 2, acceptance after edits 1, rejection or redo 0. Silence never counts. Revisions of one task count once.
+- Freeze up to five comparable scores before the trial. Compare the mean of five rated trials with that baseline. Confirm retention or rollback yourself.
+- Ask for an eight-line weekly review. Consider archiving rules after 30 days of inactivity. Keep their history.
+
+If this saved you an edit, star the repo or [share a sanitized case](https://github.com/dxw1103/agent-self-evolving-loop/issues/new/choose). Inspired by @0xRafy. [MIT](LICENSE).

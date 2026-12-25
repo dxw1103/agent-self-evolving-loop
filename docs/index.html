@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>让 AI 少犯同一个错 · Agent Self-Evolving Loop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#132f2e;font:16px/1.65 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:4vh 5%}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font:bold 13px monospace;letter-spacing:1px;border-bottom:1px solid #bccbc4;padding-bottom:18px}a{color:inherit;text-underline-offset:5px}h1{font-size:clamp(30px,5vw,52px);line-height:1.22;letter-spacing:-.04em;margin:6vh 0 10px}p{margin:8px 0 18px}section{background:#113937;color:white;border-radius:22px;padding:clamp(20px,4vw,36px);margin:28px 0 18px}small,.muted{color:#bdd7d0}strong{color:#d3f995;font:600 15px monospace}h2{font-size:clamp(20px,3vw,26px);margin:24px 0 10px}button,.cta{font:inherit;font-weight:650;background:#d3f995;color:#133431;padding:11px 17px;border-radius:10px;cursor:pointer;border:0;text-decoration:none}button:hover,.cta:hover{filter:brightness(.91)}.reset{background:transparent;color:white;padding:6px;font-size:14px;text-decoration:underline}.actions{display:flex;gap:8px;flex-wrap:wrap}.slots{display:flex;gap:8px;margin:20px 0}.slots b{flex:1;background:#2b504d;padding:9px;text-align:center;border-radius:7px}.slots .on{background:#d3f995;color:#173936}footer{font-size:14px}.cta{background:#123937;color:white}#note{font-size:14px}button:focus-visible,a:focus-visible{outline:3px solid orange}
+</style>
+<main>
+<header><span>↻ &nbsp; AGENT SELF-EVOLVING LOOP</span><a href="https://github.com/dxw1103/agent-self-evolving-loop">GitHub ↗</a></header>
+<h1>让 AI 少犯同一个错。</h1>
+<p>连续三份周报，你都把结论挪到了第一行。第四份，AI 该怎么写？</p>
+<section>
+<div class="row"><strong id="step"></strong><button class="reset" onclick="reset()">重新体验</button></div>
+<div aria-live="polite"><h2 id="title"></h2><p id="body"></p><div class="slots" id="slots"></div><p class="muted" id="note"></p></div>
+<div class="actions" id="actions"></div>
+</section>
+<p>虚构演示 · 不连接你的 AI，不保存评分。真实使用时，反馈留在你自己的四份 Markdown 文件里。</p>
+<footer><a class="cta" href="https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip">下载 Skill ↓</a><a href="https://github.com/dxw1103/agent-self-evolving-loop#install">安装说明 ↗</a><a href="https://github.com/dxw1103/agent-self-evolving-loop/issues/new/choose">分享你的案例 ↗</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+let phase,scores,skip,keep
+function reset(){phase=0;scores=[];skip=false;render()}
+function render(){
+ const set=(id,s)=>el(id).textContent=s
+ const go=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{fn();render()};el('actions').append(b)}
+ el('actions').replaceChildren()
+ const total=scores.reduce((a,b)=>a+b,0)
+ const pass=total>=5
+ const trial=phase>=2
+ el('slots').replaceChildren()
+ Array.from({length:trial?5:3},(_,i)=>{const b=document.createElement('b');b.textContent=trial?(scores[i]??'·'):'1 分';if(!trial||i<scores.length)b.className='on';el('slots').append(b)})
+ set('step',['01 / 记录纠正','02 / 等待批准','03 / 试跑 '+scores.length+' of 5','04 / 等待决定','完成 / R1'][phase])
+ if(phase===0){
+ set('title','三次修改，指向同一个问题')
+ set('body','第一周「先说结果」。第二周「背景往后放」。第三周「第一行就告诉我进度」。')
+ set('note','每次都是改后采用，计 1 分。原来的平均分为 1.0。')
+ go('看看 AI 提议的规则 →',()=>phase++)
+ }else if(phase===1){
+ set('title','R1 · 周报第一行先写结果')
+ set('body','先写本周最重要的结果，再讲原因。你指定其他模板时例外。')
+ set('note','等你批准后才试跑。五次评分均值至少达到 1.0 才建议保留。')
+ go('批准试跑 →',()=>phase++)
+ go('暂不批准',()=>{phase=0})
+ }else if(phase===2){
+ set('title','这次的开头，你会用吗？')
+ set('body',['新版提前两天上线，首批 80 人已开通。','本周新增 36 名试用用户，超过目标 6 人。','交付将推迟两天，原因是复测尚未完成。','客服等待时间从 8 分钟降到 5 分钟。','本周解决 12 个问题，剩余 2 个待确认。','新手引导已上线，完成率还在统计中。'][(scores.length+Number(skip))%6])
+ set('note',skip?'没有反馈的那份跳过了，进度只计算有评分的周报。':'你来模拟用户评分。试试看，如果全都要重做会怎样？')
+ ;['直接用 · 2','改后用 · 1','重做 · 0'].forEach((s,i)=>go(s,()=>{scores.push(2-i);if(scores.length===5)phase++}))
+ if(!skip)go('这次没反馈',()=>skip=true)
+ }else{
+ set('title',phase===3?(pass?'建议保留':'建议回滚'):(keep?'已模拟保留 · v1.1':'已模拟回滚 · 恢复旧写法'))
+ set('body','原平均分 1.0 → 试跑平均分 '+(total/5).toFixed(1)+'。'+(pass?'达到约定标准。':'低于约定标准。'))
+ set('note',phase===3?'五次只是一个小样本，最后由你决定。':'真实流程会留下决定和旧版本，30 天未触发再建议归档。')
+ if(phase===3){go('确认保留',()=>{keep=true;phase++});go('确认回滚',()=>{keep=false;phase++})}
+ else go('再试一次',reset)
+ }}
+reset()
+</script></html>

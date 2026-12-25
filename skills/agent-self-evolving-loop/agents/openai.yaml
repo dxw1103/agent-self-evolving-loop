@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent 自我进化 | Feedback Loop"
+  short_description: "Turn repeated corrections into reversible five-task trials"
+  default_prompt: "用 $agent-self-evolving-loop 演示如何将三次同类纠正变成一条待批准规则，不写文件。"
