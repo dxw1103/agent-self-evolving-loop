@@ -1,14 +1,33 @@
-# Agent Self-Evolving Loop ｜ 让 AI 少犯同一个错
+[![AI Agent 自我进化 · 让 Agent 从你的反馈中持续改进](docs/cover.png)](https://dxw1103.github.io/agent-self-evolving-loop/)
 
-**[在线体验](https://dxw1103.github.io/agent-self-evolving-loop/) · [下载 Skill ZIP](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip) · [安装](#install) · [English](README_EN.md)**
+**[▶ 在线体验](https://dxw1103.github.io/agent-self-evolving-loop/)　·　[单文件版](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/SKILL.md)　·　[下载 ZIP](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip)　·　[安装](#install)　·　[English](README_EN.md)**
 
-你说了三次「周报先写结论」，下周还要再说一遍吗？
+[![MIT](https://img.shields.io/badge/license-MIT-08665e)](LICENSE) [![Release](https://img.shields.io/github/v/release/dxw1103/agent-self-evolving-loop?color=08665e)](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest) [![Markdown](https://img.shields.io/badge/storage-Markdown-08665e)](skills/agent-self-evolving-loop/assets)
 
-这个 Skill 会把三次独立纠正整理成一句规则。你点头后，它在接下来的任务里试用。收齐五次明确评分，再由你决定保留还是回滚。
+# AI Agent 自我进化
 
-[![点击模拟三份周报的纠错与试跑](docs/demo.png)](https://dxw1103.github.io/agent-self-evolving-loop/)
+你已经连续三周把周报的结论挪到第一行。**第四周，Agent 能自己先写结论吗？**
 
-**试试让它失败。** 在演示里批准规则，连续选五次「重做」，看看它建议恢复什么。网页只用虚构数据，无需登录。
+用这个 Skill，Agent 会从三份独立任务里识别重复纠正，提出一条写作规则。你批准后，它会在下次写周报时试用这条规则。等收到五次明确评分，你就能对比前后的效果，决定保留还是回滚。
+
+进化的是 Agent 执行任务的规则。每条规则都有出处、版本和试跑记录，保存在你自己的四份 Markdown 文件里。
+
+## 15 秒看一次进化
+
+[![模拟周报示例。用户连续三次把结论提前，批准试跑后，Agent 主动把延期消息写在首行。](docs/trial.gif)](https://dxw1103.github.io/agent-self-evolving-loop/)
+
+| 同一份周报 | 第一行怎么写 |
+|---|---|
+| 纠正前 | 本周团队完成了两轮测试，经过讨论…… |
+| 批准「结论先行」后 | **上线推迟 2 天。** 支付流程还需一轮复测。 |
+
+**[亲手给 Agent 打分 →](https://dxw1103.github.io/agent-self-evolving-loop/)** 试试连续选五次「重做」，看看它会建议什么。动图和网页均使用虚构数据，网页无需登录。
+
+## 一条规则如何留下来
+
+[![自我进化闭环。记录反馈，三次同类纠正后提案，经批准再试跑五次，复盘时由用户确认归档。](docs/loop.png)](docs/loop.png)
+
+同一份稿改三遍只算一次。没反馈就跳过。试跑中可以叫停。规则连续 30 天没用到，复盘时会建议归档，历史记录仍保留。
 
 <a id="install"></a>
 ## 安装
@@ -46,7 +65,21 @@ npx skills add dxw1103/agent-self-evolving-loop --skill agent-self-evolving-loop
 
 从 v1.0 或七列日志升级时，只更新技能，沿用原来的私有数据目录，无需覆盖日志。
 
-## 日常怎么用
+## 你的 Agent 可以从哪些纠正中学习？
+
+以下是六个示例。每条规则都应限定任务范围，避免把某次偏好套到所有工作上。
+
+| 场景 | 你经常改的地方 | Agent 可以提议的规则 |
+|---|---|---|
+| 内容创作 | 每次都删掉开头的套话 | 教程开头直接写读者遇到的具体问题 |
+| 编程 | 每次都要追问测过什么 | 修复缺陷时列出已运行的测试和未验证项 |
+| 项目管理 | 会议纪要总漏掉责任人 | 每项行动附负责人和期限，未知项标待确认 |
+| 个人学习 | 看完定义还是不懂 | 每个新概念配一个日常例子 |
+| 课程设计 | 课堂练习缺少验收标准 | 每个练习附一条可观察的完成标准 |
+| 多 Agent 协作 | 换助手后总要重讲进度 | 交接时分开写已确认事实和待验证假设 |
+
+<details>
+<summary><b>查看评分、试跑与回滚示例</b></summary>
 
 | 你说 | 助手做什么 |
 |---|---|
@@ -60,11 +93,29 @@ npx skills add dxw1103/agent-self-evolving-loop --skill agent-self-evolving-loop
 
 **一次 0 分会怎样？** 说「这篇重做」会记录本次结果。说「这条规则让结论失真，停一下」会暂停。也可在批准时约定「遇 0 即停」。只有实际恢复旧做法且核实后，才记为已回滚。
 
-## 数据放在哪儿
+</details>
 
-[四份 Markdown 模板](skills/agent-self-evolving-loop/assets) 分别是使用约定、反馈日志、规则台账和历史归档。你可以直接打开检查。换对话时重新加载技能并指向原目录。没有后台监听、自动定时或模型训练，无需 Notion。已批准的偏好只在助手读取并执行它们时起作用。
+## 常见问题
 
-[多个助手怎么协作](skills/agent-self-evolving-loop/references/review.md) · [姊妹项目「Notion 多 Agent 共享大脑」](https://github.com/dxw1103/notion-multi-agent-shared-brain) 可用于跨助手交接任务进度。
+**换个对话，Agent 还记得吗？**
+
+在新会话加载 Skill，指向原来的私有工作目录，并要求按已批准规则执行。只有能读取这份台账的助手才能沿用规则。
+
+**要接入 Notion 或额外的 API 吗？**
+
+只需要能读写 [四份 Markdown 文件](skills/agent-self-evolving-loop/assets) 的助手。Skill 不会训练模型、后台监听或自动创建定时任务。需要每周复盘时可直接用口令，或授权助手将它加入已有周报。
+
+**会多消耗 Token 吗？**
+
+读取日志和生成复盘会占用模型上下文。日常只查当前助理和场景相关的规则，定期归档低频项可以减少读取量。
+
+**能让多个 Agent 一起进化吗？**
+
+可以。各助理分别计数，指定一名写入者维护共享日志。验证过的规则经过你批准后，再交给其他助理单独试跑。[查看协作与只读体检指南](skills/agent-self-evolving-loop/references/review.md)
+
+## 作者与相关项目
+
+[dxw1103](https://github.com/dxw1103) · 如果你还希望把任务进度交给另一个助手，可以搭配 [Notion 多 Agent 共享大脑](https://github.com/dxw1103/notion-multi-agent-shared-brain) 使用。
 
 ## 一起来改进
 

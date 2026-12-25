@@ -1,8 +1,18 @@
-# Agent Self-Evolving Loop
+[![Self-evolving AI agents](docs/english.png)](https://dxw1103.github.io/agent-self-evolving-loop/)
+
+# Self-evolving AI agents · Agent Self-Evolving Loop
+
+[![MIT](https://img.shields.io/badge/license-MIT-08665e)](LICENSE) [![Release](https://img.shields.io/github/v/release/dxw1103/agent-self-evolving-loop?color=08665e)](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest) [![Markdown](https://img.shields.io/badge/storage-Markdown-08665e)](skills/agent-self-evolving-loop/assets)
 
 [中文](README.md) · [Interactive demo in Chinese](https://dxw1103.github.io/agent-self-evolving-loop/) · [Download ZIP](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip)
 
 How many times have you moved the conclusion to the top of an AI draft? This Agent Skill turns three independent corrections into one proposed rule. Approve a five-task trial, review the evidence, then keep the rule or restore the previous approach.
+
+**A simulated example** · The first report opens with “The team ran two rounds of tests…” After three independent corrections and your approval, the next report opens with **“Launch is delayed by two days.”** The agent updates a versioned workflow rule. You can inspect its evidence and revert it.
+
+[Watch the 15-second walkthrough in Chinese](docs/trial.gif) · [See the four-step diagram](docs/loop.png)
+
+## Install
 
 ```sh
 npx skills add dxw1103/agent-self-evolving-loop --skill agent-self-evolving-loop
