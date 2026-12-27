@@ -1,6 +1,6 @@
 ---
 name: agent-self-evolving-loop
-description: Turn recurring user corrections into approved, reversible rules using local Markdown. Use for 初始化自我进化、记一条教训、查看试跑规则、做本周规则复盘、试跑或回滚规则、按规则执行、只读体检 or explicit feedback tracking. Skip ordinary one-off edits unless tracking is active for this task.
+description: Turn recurring user corrections into approved, reversible rules using local Markdown. Use for 自我进化自检、接续纠错记录、初始化自我进化、记一条教训、查看试跑规则、做本周规则复盘、试跑或回滚规则、按规则执行、只读体检 or explicit feedback tracking. Skip ordinary one-off edits unless tracking is active for this task.
 ---
 
 # Agent 自我进化 · Feedback Loop
@@ -17,6 +17,13 @@ description: Turn recurring user corrections into approved, reversible rules usi
 | 做本周规则复盘 | 只读四份文件，按第 4 节汇报。不自动归档。 |
 
 只读模式优先于写入步骤。未初始化或文件缺失时说明缺什么，不补建、不把未知报成零。单助理默认沿用固定名称，无名称可用 Main。
+
+## 自检与换设备
+
+- 用户说「自我进化自检」时，仅检查指定目录或当前约定目录，不搜索其他项目。用日常语言报告实际位置、四份文件分别是否存在且可读、能否读取最近一条任务编号和规则进度，以及下一步。只报告脱敏信息。没实际写过就标「写入未验证」，没跨会话核过就标「跨会话未验证」。自检禁止创建文件、补数据和试写。
+- 用户说「接续纠错记录」或明显在换工具时，先只读核对原记录位置、最近任务 ID 和规则版本。缺文件、对不上或有多个副本时停止写入，说明差异，请用户指定权威副本。不能因相对路径相同就认定记录相同。明确要全新初始化时才另起一套。
+- 协作时先明确记录者。其他助手仅查看授权范围内的内容，输出待合并摘要，不改共享文件。记录者按任务 ID 去重后串行写入。同一人的同一助理跨设备接续时保持原名称，不同助理分别计数。详见进阶模式。
+- 仅聊天或无目录权限时，在当前上下文可见范围内工作，明确说明未保存到文件。用户请求「导出接力摘要」时给出脱敏的任务 ID、场景、标签、纠正次数及证据、评分、规则版本和进度、基线、最后触发时间与下一步。未知留空，不虚构。粘贴进来的摘要须经本人确认后再沿用，不能据此自动批准或执行规则。
 
 ## 选择工作方式
 

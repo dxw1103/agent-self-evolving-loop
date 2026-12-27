@@ -22,6 +22,12 @@ This Agent Skill turns three independent corrections into one proposed rule. App
 
 Before the trial, all three reports needed edits. During the trial, four out of five were ready as written. The remaining edit concerned a missing owner. Keep the two issues separate. The agent recommends retaining the opening rule and waits for approval. Demo votes never count toward a real trial.
 
+## Start with the version that fits your assistant
+
+- Chat only? [Copy the Chinese Lite prompt](https://dxw1103.github.io/agent-self-evolving-loop/start.html) and ask for replies in English. Export a summary before switching chats. Persistence is not guaranteed.
+- If your importer expects SKILL.md at the ZIP root, use the [flat upload package](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop-upload.zip). For manual installation extract the folder ZIP. Avoid the repository source archive.
+- For a personal assistant with file access, run a read-only self-check first. Confirm the private folder, initialize once, log a correction and check its task ID in a new session. For multiple tools, choose one writer and verify the same folder. There is no automatic sync.
+
 ## Install
 
 ```sh

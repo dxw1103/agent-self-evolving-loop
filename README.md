@@ -1,22 +1,65 @@
 [![AI Agent 自我进化 · 让 Agent 从你的反馈中持续改进](docs/cover.png)](https://dxw1103.github.io/agent-self-evolving-loop/)
 
-**[▶ 试跑规则](https://dxw1103.github.io/agent-self-evolving-loop/)　·　[新旧盲选](https://dxw1103.github.io/agent-self-evolving-loop/#compare)　·　[单文件版](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/SKILL.md)　·　[下载 ZIP](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip)　·　[安装](#install)　·　[English](README_EN.md)**
-
-[![MIT](https://img.shields.io/badge/license-MIT-08665e)](LICENSE) [![Release](https://img.shields.io/github/v/release/dxw1103/agent-self-evolving-loop?color=08665e)](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest) [![Markdown](https://img.shields.io/badge/storage-Markdown-08665e)](skills/agent-self-evolving-loop/assets)
+**[手机直接试用](https://dxw1103.github.io/agent-self-evolving-loop/start.html)　·　[看互动演示](https://dxw1103.github.io/agent-self-evolving-loop/)　·　[电脑安装](#install)　·　[全部下载](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest)　·　[English](README_EN.md)**
 
 # AI Agent 自我进化
 
 **你每周都在帮 AI 改稿。上周那次修改，改变了它这周的写法吗？**
 
-你说「先说结果」，下周又说「背景往后放」，第三周干脆把延期消息挪到了第一行。三份周报，三种说法，背后是同一个要求。
+这是给经常陪你写周报、整理会议、做学习笔记的个人 AI 助手（Personal Agent）用的一套方法。你照常说「哪里改了，最后用没用」，助手帮你找出反复出现的问题。
 
-Agent 会把这三次纠正提炼成一条可以验证的规则，等你批准。
+**三份任务里犯了同一类错，助手就提出一条改法。你同意后，它试用五次，看看你还要改几份。** 你可以随时叫停。改变的是助手做事的规则，不需要重新训练模型。
 
-> **R1 · 结论先行**　写周报时，第一行交代最重要的结果，再解释原因。你指定其他模板时例外。
+## 从这里开始
 
-批准后，Agent 在同类任务里试用这条规则。收齐五次明确评分，你就能比较前后效果，决定保留还是回滚。每条规则的依据、版本和试跑记录都在你自己的四份 Markdown 文件里。
+![只聊天选轻量版，能保存文件选标准版，几个助手接力选协作模式](docs/choose.png)
 
-**[先做三轮盲选，看看你更喜欢哪种写法 →](https://dxw1103.github.io/agent-self-evolving-loop/#compare)** 同一件事，两种写法。选完再揭晓哪一版用了新规则。
+- **我只用聊天框** → [打开轻量版，一键复制](https://dxw1103.github.io/agent-self-evolving-loop/start.html)，粘贴到常用的 AI 对话里发送。换对话前说「导出接力摘要」，保存后带到下一次。
+- **我想长期保存** → [看电脑安装步骤](#install)。助手需要能读写一个固定的私人文件夹。
+- **我想换设备或换助手** → [看接力图解](examples/start.md#shared)。两端先核对同一条记录。
+- **我还不确定** → [先做三轮盲选](https://dxw1103.github.io/agent-self-evolving-loop/#compare)，不用登录，试试你喜欢哪种写法。
+
+## 第一次就说这句话
+
+加载轻量提示词或安装技能后，用一件自己刚改过的小事试试。下面是模拟例子。
+
+```text
+记一条教训。今天的会议纪要，我给每项任务补了负责人才用。
+```
+
+![助手把修改后采用记为 1 分，漏写负责人累计 1 次](docs/lesson.png)
+
+同一份纪要来回改三遍也只算一次。等三份不同纪要都遇到这个问题，助手就可以问你「以后每条任务都列出负责人，没指定就写待确认。要试试吗？」
+
+<a id="install"></a>
+## 电脑上怎么安装？
+
+技能包（Skill）是一份给助手看的操作说明，附带四份空白记录。**下面选一种就够了。** 请使用发布页的专用包，别把 GitHub 的「Code → Download ZIP」整个项目源码当作技能上传。
+
+| 你在工具里看到了什么 | 选这个 | 然后怎么做 |
+|---|---|---|
+| 上传技能，要求打开 ZIP 就看到 SKILL.md | [直接上传包](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop-upload.zip) | 保持压缩，选中这个文件 |
+| 导入文件夹，或手动放进技能目录 | [文件夹版](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip) | 解压，选择里面含 SKILL.md 的整个文件夹 |
+| 能读写文件，但没有安装入口 | [单文件版](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/SKILL.md) | 把文件交给助手，要求按里面的步骤执行 |
+
+[分工具操作指南与常见报错](examples/start.md) · [查看四份空白记录](skills/agent-self-evolving-loop/assets)
+
+**装好后先检查。** 在自己的私人工作目录里发送下面这句话。已经有记录时，先核对原目录，别新建另一套。
+
+```text
+用 agent-self-evolving-loop 做自我进化自检。告诉我你正在看哪个文件夹、能读到什么、还缺什么。只查看，不写文件。
+```
+
+第一次使用，确认位置无误后说「初始化自我进化」。记下一条真实反馈，再开新对话，在同一目录重新加载技能做自检。能说出上次的任务编号，才说明这次成功接上了。真实记录请保存在公开仓库之外。
+
+<details>
+<summary>熟悉命令行？展开安装命令</summary>
+
+```sh
+npx skills add dxw1103/agent-self-evolving-loop --skill agent-self-evolving-loop
+```
+
+</details>
 
 ## 15 秒看一次进化
 
@@ -47,33 +90,6 @@ Agent 会把这三次纠正提炼成一条可以验证的规则，等你批准�
 
 一次只改一个做法，才容易看清它有没有帮助。想验证自己的场景？[复制三条实操口令](examples/try-it.md)，从一份最近改过的稿子开始。
 
-<a id="install"></a>
-## 安装
-
-**只想复制一份文件？** [下载独立版 SKILL.md](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/SKILL.md)，已内嵌四份模板、案例和体检指南。把全文交给能读写本地文件的助手即可。与 ZIP 任选一种。
-
-有 Node.js 的用户可在目标项目运行，按提示选择工具。
-
-```sh
-npx skills add dxw1103/agent-self-evolving-loop --skill agent-self-evolving-loop
-```
-
-也可以[下载 ZIP](https://github.com/dxw1103/agent-self-evolving-loop/releases/latest/download/agent-self-evolving-loop.zip)，解压后将包含 SKILL.md 的整个 `agent-self-evolving-loop` 文件夹放入技能目录（Codex 可用 `~/.codex/skills/`，Claude Code 可用 `~/.claude/skills/`）。重新打开会话。其他能读写文件的助手可直接读取 [SKILL.md](skills/agent-self-evolving-loop/SKILL.md) 和同目录资源。
-
-**第一次先试一句**，复制到已加载技能的助手里。
-
-```text
-用 agent-self-evolving-loop 演示三次周报纠错，停在需要我批准的地方，不写文件。
-```
-
-**正式使用**，在你自己的私有工作目录中说
-
-```text
-启用 agent-self-evolving-loop，初始化 ./agent-improvement/。记一条教训，今天的周报我把结论移到第一行才采用。原因是读者只看开头。
-```
-
-预期得到四份文件和一条 1 分记录，进度 1/3。不要把真实日志提交到公开仓库。在自己的项目中将 `agent-improvement/` 加入忽略列表，或选用项目外的私有目录。
-
 ## 记住四句话
 
 1. **初始化自我进化** — 新建缺少的文件，保留已有记录。
@@ -81,7 +97,7 @@ npx skills add dxw1103/agent-self-evolving-loop --skill agent-self-evolving-loop
 3. **查看试跑规则** — 只读查进度，分清待批准、试跑中和暂停待决定。
 4. **做本周规则复盘** — 用八行以内看清高频问题与离下一条提案还差几次。
 
-从 v1.0 或七列日志升级时，只更新技能，沿用原来的私有数据目录，无需覆盖日志。
+从 v1.0、v1.1 或七列日志升级时，只更新技能，沿用原来的私有数据目录，无需覆盖日志。
 
 ## 你的 Agent 可以从哪些纠正中学习？
 
@@ -117,7 +133,7 @@ npx skills add dxw1103/agent-self-evolving-loop --skill agent-self-evolving-loop
 
 **换个对话，Agent 还记得吗？**
 
-在新会话加载 Skill，指向原来的私有工作目录，并要求按已批准规则执行。只有能读取这份台账的助手才能沿用规则。
+轻量版需要自己保存并带上摘要。标准版在新会话加载 Skill，指向原来的私有工作目录，并要求按已批准规则执行。只有能读取这份台账的助手才能沿用规则。
 
 **要接入 Notion 或额外的 API 吗？**
 

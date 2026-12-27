@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent 自我进化 · 手机轻量版</title>
+<style>*{box-sizing:border-box}body{background:#f6f5ee;color:#103937;font:17px/1.7 system-ui;margin:0}main{max-width:730px;margin:auto;padding:30px 5%}a{color:#08665e}nav{display:flex;justify-content:space-between;font-size:15px}h1{font-size:clamp(28px,6vw,44px);margin-bottom:0}h2{font-size:22px}button{font:inherit;background:#d1fc87;border:none;padding:12px 20px;border-radius:10px;cursor:pointer;color:#092f30;font-weight:bold}section{padding:22px;background:#103937;color:white;border-radius:16px}summary{cursor:pointer}details{margin-top:15px}#msg{display:block;margin-top:8px}#prompt{white-space:pre-wrap;font-size:16px}img{width:100%;display:block;border-radius:12px}footer{margin:35px 0}</style>
+<main><nav><a href="./">← 互动演示</a><a href="https://github.com/dxw1103/agent-self-evolving-loop">GitHub 项目 ↗</a></nav>
+<h1>AI Agent 自我进化</h1>
+<p>手机轻量版，打开常用的 AI 聊天框就能试。这里没有接入你的账号，也不会替你发送消息。</p>
+<section><h2>1　把这段话发给助手</h2><button id="copy">复制轻量版提示词</button><span role="status" id="msg"></span>
+<details><summary>展开查看或手动复制</summary><div id="prompt">请在这次对话里做我的个人 AI 助手，帮我从反复修改的地方找到更好的做法。
+
+1. 我说“记一条教训”时，简记哪次任务、改了什么、最后用没用。直接用记 2 分，改后用记 1 分，重做或弃用记 0 分。结果不明就写待评。不要猜，也不要保存隐私或密码。
+2. 同一类任务出现三次相同问题，才提议一句规则，并告诉我哪三次。反复改同一份只算一次。等我明确批准再试。
+3. 先记下原做法和最近最多五份同类任务的平均分。试用后收齐五份不同任务的明确评分，再比较结果。没反馈就跳过。没有可比记录先和我约定标准。允许随时暂停，保留或恢复旧做法由我决定。
+4. 我说“本周复盘”时，用八行以内说清哪些地方还要改、试了几次、建议怎么做。满 30 天没使用的规则只建议归档。
+5. 只根据当前可见内容工作，不宣称已经永久记住，不改系统设置。我说“导出接力摘要”时，列出任务编号、纠正和分数、规则、原做法、基线、试跑进度和下一步。新对话收到摘要后先让我确认。
+
+现在只回复“准备好了”，再给我一个如何说出第一次纠正的简短例子。</div></details></section>
+<h2>2　告诉它你刚改了什么</h2>
+<p>换成自己的例子。只在练习时，先说「下面是模拟练习，不计入我的真实记录」。</p>
+<img src="lesson.png" alt="模拟示例。纪要补完负责人才用，计 1 分，同类纠正 1 次，还差 2 次才能提议规则。">
+<h2>3　换对话前，留一份记录</h2>
+<p>说「导出接力摘要」，自己保存。下次先发提示词，再贴摘要并确认。轻量版只利用对话里还看得见的信息，长对话也要及时备份。</p>
+<footer><a href="https://github.com/dxw1103/agent-self-evolving-loop#install">想用文件长期保存？查看安装指南 →</a></footer></main>
+<script>
+document.getElementById('copy').onclick=async()=>{
+ const msg=document.getElementById('msg'),p=document.getElementById('prompt')
+ try{await navigator.clipboard.writeText(p.textContent);msg.textContent='已复制，去 AI 聊天框粘贴并发送。'}
+ catch{document.querySelector('details').open=true;window.getSelection().selectAllChildren(p);msg.textContent='请手动复制下面选中的文字。'}
+}
+</script></html>
